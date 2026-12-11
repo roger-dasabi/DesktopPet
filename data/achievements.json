@@ -1,0 +1,20 @@
+[
+  {
+    "id": "first",
+    "name": "并肩第一步",
+    "field": "total",
+    "goal": 1
+  },
+  {
+    "id": "regular",
+    "name": "桌边常客",
+    "field": "seconds",
+    "goal": 300
+  },
+  {
+    "id": "story",
+    "name": "翻开日记",
+    "field": "stories",
+    "goal": 1
+  }
+]

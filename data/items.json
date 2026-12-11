@@ -1,0 +1,23 @@
+{
+  "food": {
+    "name": "桂花糕",
+    "price": 8,
+    "type": "food"
+  },
+  "gift": {
+    "name": "星纹信笺",
+    "price": 15,
+    "type": "gift"
+  },
+  "dye": {
+    "name": "月影·换装",
+    "price": 45,
+    "type": "skin",
+    "for_sale": false
+  },
+  "charm": {
+    "name": "系愿铃",
+    "price": 28,
+    "type": "special"
+  }
+}

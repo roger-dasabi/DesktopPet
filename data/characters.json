@@ -1,0 +1,28 @@
+{
+  "lingxiao": {
+    "name": "马超",
+    "tags": "男性、好胜、直率、爱练枪",
+    "drive": 3,
+    "stats": [
+      "醋意",
+      "好胜心"
+    ],
+    "cost": 0,
+    "color": "#8669c8",
+    "gender": "男",
+    "asset_dir": "machao"
+  },
+  "baixian": {
+    "name": "元歌",
+    "tags": "男性、优雅、机敏、擅长傀儡",
+    "drive": 3,
+    "stats": [
+      "恶作剧欲望",
+      "傀儡熟练度"
+    ],
+    "cost": 0,
+    "color": "#579dc8",
+    "gender": "男",
+    "asset_dir": "yuange"
+  }
+}

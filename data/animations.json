@@ -1,0 +1,184 @@
+{
+  "idle": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "blink": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 1,
+    "next": "idle",
+    "facing": 1
+  },
+  "walk": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "run": {
+    "fps": 12,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "drag": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "fall": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "sit": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "sleep": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "climb": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "eat": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "happy": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "angry": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "blush": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "talk": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "attack": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "hug": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "kiss": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "puppet": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "nap_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "hug_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "kiss_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "gift_machao_pair": {
+    "fps": 2,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "gift_yuange_pair": {
+    "fps": 2,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "pat_machao_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "pat_yuange_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "hold_pair": {
+    "fps": 2,
+    "frames": 6,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  }
+}

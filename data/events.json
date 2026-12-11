@@ -1,0 +1,57 @@
+[
+  {
+    "id": "first",
+    "name": "初次切磋",
+    "min": 0,
+    "count": 1,
+    "after": null,
+    "story": "长枪抵上木傀儡，震开一朵细碎的木屑花。两人同时说了句，再来。",
+    "night": false,
+    "special": 0,
+    "reward": 25
+  },
+  {
+    "id": "trick",
+    "name": "傀儡恶作剧",
+    "min": 10,
+    "count": 3,
+    "after": "first",
+    "story": "马超冲到窗边，才发现等他的元歌只是个戴着纸面具的木偶。",
+    "night": false,
+    "special": 0,
+    "reward": 25
+  },
+  {
+    "id": "envy",
+    "name": "意外吃醋",
+    "min": 50,
+    "count": 10,
+    "after": "trick",
+    "story": "元歌把木偶放到一边，终于看见马超藏在袖子里的新丝线。",
+    "night": false,
+    "special": 15,
+    "reward": 25
+  },
+  {
+    "id": "night",
+    "name": "深夜陪伴",
+    "min": 70,
+    "count": 15,
+    "after": "trick",
+    "story": "元歌伏在摊开的书上睡着了。马超把枪放平，坐到灯圈外守夜。",
+    "night": true,
+    "special": 0,
+    "reward": 25
+  },
+  {
+    "id": "promise",
+    "name": "心意确认",
+    "min": 90,
+    "count": 22,
+    "after": "envy",
+    "story": "两人把从前绑住木偶的丝线系在了枪缨上。以后每一次约定，都由他们自己赴约。",
+    "night": false,
+    "special": 0,
+    "reward": 25
+  }
+]

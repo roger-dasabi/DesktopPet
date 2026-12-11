@@ -1,0 +1,242 @@
+{
+  "hi": {
+    "label": "打招呼",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "talk",
+    "item": null
+  },
+  "chat": {
+    "label": "聊天",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "talk",
+    "item": null
+  },
+  "stroll": {
+    "label": "一起散步",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "walk",
+    "item": null
+  },
+  "meal": {
+    "label": "一起吃饭",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "eat",
+    "item": "food"
+  },
+  "rest": {
+    "label": "一起休息",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "sit",
+    "item": null
+  },
+  "gift": {
+    "label": "送礼",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "talk",
+    "item": "gift"
+  },
+  "pat": {
+    "label": "摸头",
+    "pair": false,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "happy",
+    "item": null
+  },
+  "hug": {
+    "label": "拥抱",
+    "pair": false,
+    "initiator": null,
+    "min": 50,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "hug",
+    "item": null
+  },
+  "hold": {
+    "label": "牵手",
+    "pair": false,
+    "initiator": null,
+    "min": 70,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "blush",
+    "item": null
+  },
+  "kiss": {
+    "label": "亲吻",
+    "pair": false,
+    "initiator": null,
+    "min": 90,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "kiss",
+    "item": null
+  },
+  "prank": {
+    "label": "傀儡恶作剧",
+    "pair": true,
+    "initiator": "baixian",
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "puppet",
+    "item": null
+  },
+  "duel": {
+    "label": "长枪与傀儡切磋",
+    "pair": true,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 8,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "attack",
+    "item": null
+  },
+  "chase": {
+    "label": "马超追逐元歌",
+    "pair": true,
+    "initiator": "lingxiao",
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 8,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "run",
+    "item": null
+  },
+  "watch": {
+    "label": "偷偷观察对方",
+    "pair": true,
+    "initiator": null,
+    "min": 0,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "talk",
+    "item": null
+  },
+  "nap": {
+    "label": "靠在一起睡觉",
+    "pair": true,
+    "initiator": null,
+    "min": 70,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "sleep",
+    "item": null
+  }
+}

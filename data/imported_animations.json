@@ -1,0 +1,135 @@
+{
+  "lingxiao": {
+    "idle": {
+      "frames": 4,
+      "fps": 3
+    },
+    "walk": {
+      "frames": 8,
+      "fps": 12
+    },
+    "drag": {
+      "frames": 4,
+      "fps": 6
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 8
+    },
+    "attack": {
+      "frames": 6,
+      "fps": 8
+    },
+    "aliases": {
+      "run": "walk",
+      "climb": "drag",
+      "puppet": "idle"
+    },
+    "sit": {
+      "frames": 4,
+      "fps": 2
+    },
+    "eat": {
+      "frames": 6,
+      "fps": 5
+    },
+    "hug": {
+      "frames": 6,
+      "fps": 2
+    },
+    "kiss": {
+      "frames": 6,
+      "fps": 2
+    },
+    "nap_pair": {
+      "frames": 6,
+      "fps": 2
+    },
+    "happy": {
+      "frames": 6,
+      "fps": 4
+    },
+    "hug_pair": {
+      "frames": 6,
+      "fps": 2
+    },
+    "kiss_pair": {
+      "frames": 6,
+      "fps": 2
+    },
+    "blush": {
+      "frames": 4,
+      "fps": 3
+    },
+    "gift_machao_pair": {
+      "frames": 4,
+      "fps": 2
+    },
+    "gift_yuange_pair": {
+      "frames": 4,
+      "fps": 2
+    },
+    "pat_machao_pair": {
+      "frames": 6,
+      "fps": 2
+    },
+    "pat_yuange_pair": {
+      "frames": 6,
+      "fps": 2
+    },
+    "hold_pair": {
+      "frames": 6,
+      "fps": 2
+    }
+  },
+  "baixian": {
+    "idle": {
+      "frames": 4,
+      "fps": 3
+    },
+    "drag": {
+      "frames": 4,
+      "fps": 6
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 8
+    },
+    "puppet": {
+      "frames": 6,
+      "fps": 7
+    },
+    "aliases": {
+      "attack": "puppet",
+      "climb": "drag"
+    },
+    "walk": {
+      "frames": 8,
+      "fps": 12
+    },
+    "sit": {
+      "frames": 4,
+      "fps": 2
+    },
+    "eat": {
+      "frames": 6,
+      "fps": 5
+    },
+    "hug": {
+      "frames": 6,
+      "fps": 2
+    },
+    "kiss": {
+      "frames": 6,
+      "fps": 2
+    },
+    "happy": {
+      "frames": 6,
+      "fps": 4
+    },
+    "blush": {
+      "frames": 4,
+      "fps": 3
+    }
+  }
+}
