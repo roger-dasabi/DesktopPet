@@ -238,5 +238,22 @@
     "weight": 1,
     "animation": "sleep",
     "item": null
+  },
+  "sneak_kiss": {
+    "label": "偷亲",
+    "pair": true,
+    "initiator": null,
+    "min": 90,
+    "delta": [
+      4,
+      3
+    ],
+    "mood": 4,
+    "energy": 2,
+    "cooldown": 12,
+    "weight": 1,
+    "animation": "kiss",
+    "item": null,
+    "automatic": false
   }
 }

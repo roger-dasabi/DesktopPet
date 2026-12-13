@@ -80,6 +80,26 @@
     "hold_pair": {
       "frames": 6,
       "fps": 2
+    },
+    "eat_minion": {
+      "frames": 4,
+      "fps": 4
+    },
+    "pet_face": {
+      "frames": 4,
+      "fps": 16
+    },
+    "idle_egg": {
+      "frames": 1,
+      "fps": 1
+    },
+    "sneak_kiss_machao_pair": {
+      "frames": 4,
+      "fps": 3
+    },
+    "sneak_kiss_yuange_pair": {
+      "frames": 4,
+      "fps": 3
     }
   },
   "baixian": {
@@ -130,6 +150,14 @@
     "blush": {
       "frames": 4,
       "fps": 3
+    },
+    "eat_minion": {
+      "frames": 4,
+      "fps": 4
+    },
+    "pet_face": {
+      "frames": 4,
+      "fps": 16
     }
   }
 }

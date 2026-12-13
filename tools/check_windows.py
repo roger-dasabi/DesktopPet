@@ -29,8 +29,9 @@ def main():
         point = a.rect().center()
         assert a.mask().contains(point) and not a.mask().contains(QPoint(0,0))
         QTest.mousePress(a,Qt.MouseButton.LeftButton,pos=point)
-        assert a.drag is not None and a.action=='drag'
+        assert a.drag is None and a.press_point is not None
         QTest.mouseMove(a,point-QPoint(0,70))
+        assert a.drag is not None and a.action=='drag'
         assert a.y()<start.y()
         QTest.mouseRelease(a,Qt.MouseButton.LeftButton,pos=point)
         assert a.drag is None and a.action=='fall'

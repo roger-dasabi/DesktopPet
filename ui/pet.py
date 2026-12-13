@@ -4,7 +4,7 @@ from time import monotonic
 
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtGui import QGuiApplication, QPainter
-from PySide6.QtWidgets import QWidget, QLabel, QMenu
+from PySide6.QtWidgets import QWidget, QLabel, QMenu, QApplication
 
 from core.animation import Animation
 from core.behavior import choose_action
@@ -21,12 +21,14 @@ class Pet(QWidget):
         self.animation = Animation(controller.root, key, self.game.animations, self.info.get('asset_dir'))
         self.facing, self.vy = 1, 0
         self.drag = None
+        self.press_point = None
         self.target = None
         self.ledge = None
         self.last_frame = None
         self.pair_host = None
         self.pair_hidden = False
         self.action = 'idle'
+        self.idle_egg = False
         self.since = monotonic()
         self.until = self.since + random.uniform(1,4)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
@@ -56,6 +58,7 @@ class Pet(QWidget):
 
     def set_action(self, name, duration=3):
         self.action = self.model['action'] = name
+        self.idle_egg = False
         self.since = monotonic()
         self.until = self.since + duration
 
@@ -80,10 +83,11 @@ class Pet(QWidget):
         return QGuiApplication.screenAt(self.geometry().center()) or self.screen() or QGuiApplication.primaryScreen()
 
     def render_frame(self):
+        action = self.pair_host or ('idle_egg' if self.idle_egg else self.action)
         pixmap, mask, next_action = self.animation.frame(
-            self.pair_host or self.action, monotonic()-self.since,
+            action, monotonic()-self.since,
             self.game.options['size'], 1 if self.pair_host else self.facing,
-            'default' if self.pair_host else self.model['skin'])
+            'default' if self.pair_host or self.idle_egg else self.model['skin'])
         if pixmap is not self.last_frame:
             self.last_frame = pixmap
             self.resize(pixmap.size())
@@ -104,31 +108,45 @@ class Pet(QWidget):
         self.position_bubble()
 
     def mousePressEvent(self, event):
-        if event.button() == Qt.MouseButton.LeftButton:
+        if event.button()==Qt.MouseButton.LeftButton:
+            self.press_point = event.globalPosition().toPoint()
+            event.accept()
+
+    def mouseMoveEvent(self, event):
+        point = event.globalPosition().toPoint()
+        if self.drag is None and self.press_point is not None:
+            if (point-self.press_point).manhattanLength()<QApplication.startDragDistance():
+                return
             self.controller.cancel(self.key)
-            self.drag = event.globalPosition().toPoint() - self.pos()
+            self.drag = self.press_point-self.pos()
+            self.press_point = None
             self.ledge = None
             self.set_action('drag')
             self.grabMouse()
-
-    def mouseMoveEvent(self, event):
         if self.drag is not None:
-            self.move(event.globalPosition().toPoint()-self.drag)
+            self.move(point-self.drag)
 
     def mouseReleaseEvent(self, event):
-        if self.drag is not None and event.button()==Qt.MouseButton.LeftButton:
+        if event.button()!=Qt.MouseButton.LeftButton:
+            return
+        if self.drag is not None:
             self.drag = None
             self.releaseMouse()
             self.vy = 0
             self.set_action('fall')
+        elif self.press_point is not None:
+            self.controller.cancel(self.key)
+            repeat = self.action=='pet_face'
+            clip = self.game.animations['pet_face']
+            self.set_action('pet_face',clip['frames']/clip['fps'])
+            if repeat:
+                self.since -= 2/clip['fps']
+            self.render_frame()
+        self.press_point = None
 
     def mouseDoubleClickEvent(self, event):
-        if event.button()==Qt.MouseButton.LeftButton:
-            if self.drag is not None:
-                self.drag = None
-                self.releaseMouse()
-                self.set_action('fall')
-            self.controller.open_panel(self.key)
+        # 连点的第二次按下会以双击事件送达，仍按普通轻点处理。
+        self.mousePressEvent(event)
 
     def contextMenuEvent(self, event):
         menu = QMenu()
@@ -139,7 +157,7 @@ class Pet(QWidget):
 
     def advance(self, dt):
         self.render_frame()
-        if self.drag is not None:
+        if self.drag is not None or self.press_point is not None:
             return
         rect = self.current_screen().availableGeometry()
         floor = rect.bottom()-self.height()+5
@@ -216,6 +234,9 @@ class Pet(QWidget):
         elif random.random()<.30:
             self.daily()
         self.set_action(action, random.uniform(1.6,5)*100/self.game.options['frequency'])
+        if action=='idle':
+            chance = self.info.get('idle_egg_chance',0)
+            self.idle_egg = chance>0 and random.random()<chance
 
     def daily(self):
         lines = self.game.dialogues

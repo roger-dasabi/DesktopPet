@@ -31,6 +31,8 @@ class Controller:
         self.menu.addAction('打开管理面板', self.open_panel)
         self.menu.addAction('保存游戏', self.save)
         self.menu.addAction('设置', lambda: self.open_panel(tab='系统设置'))
+        self.menu.addAction('番茄钟', lambda: self.open_panel(tab='番茄钟'))
+        self.menu.addAction('备忘录', lambda: self.open_panel(tab='备忘录'))
         self.menu.addSeparator()
         self.menu.addAction('退出程序', app.quit)
         self.tray.setContextMenu(self.menu)
@@ -57,6 +59,9 @@ class Controller:
 
     def open_panel(self, key=None, tab=None):
         self.panel.open(key, tab)
+
+    def notify_utility(self, title, message):
+        self.tray.showMessage(title,message)
 
     def save(self):
         try:
@@ -107,7 +112,8 @@ class Controller:
             return False
         second = random.choices(others, [1+self.game.stage(first,k)[0]/20 for k in others])[0]
         candidates = [(key,info['weight']) for key,info in self.game.interactions.items()
-                      if not info['item'] and (not special or info['pair']) and self.game.allow(first,second,key)]
+                      if info.get('automatic',True) and not info['item']
+                      and (not special or info['pair']) and self.game.allow(first,second,key)]
         if not candidates:
             return False
         keys, weights = zip(*candidates)
@@ -135,13 +141,13 @@ class Controller:
                     pet.setVisible(pet.model['visible'] and pet.model['unlocked'])
             self.session = None
 
-    def start(self, first, second, action, automatic=False):
+    def start(self, first, second, action, automatic=False, gift_item=None):
         if self.session or not self.game.allow(first,second,action):
             return False
         a,b = self.pets[first],self.pets[second]
         if any(p.drag is not None or p.action in ('fall','climb') for p in (a,b)):
             return False
-        item = self.game.interactions[action]['item']
+        item = self.game.interaction_item(action,gift_item)
         if item and not automatic and self.game.state['bag'].get(item,0)<1:
             return False
         rect = a.current_screen().availableGeometry()
@@ -156,7 +162,7 @@ class Controller:
             p.target = middle+index*gap
             p.set_action('walk',10)
         self.session = dict(first=first, second=second, action=action, phase=0,
-                            since=monotonic(), automatic=automatic)
+                            since=monotonic(), automatic=automatic, gift_item=gift_item)
         return True
 
     def limit_solo_step(self, pet, x, floor):
@@ -207,11 +213,11 @@ class Controller:
                 if elapsed>15:
                     self.cancel(first)
                 return
-            if not self.game.interact(first,second,action,s['automatic']):
+            if not self.game.interact(first,second,action,s['automatic'],s['gift_item']):
                 self.cancel(first)
                 return
             line_a,line_b = self.game.dialogues['pairs'][action]
-            if first=='baixian' and second=='lingxiao' and action not in ('gift','pat'):
+            if first=='baixian' and second=='lingxiao' and action not in ('gift','pat','sneak_kiss'):
                 line_a,line_b = line_b,line_a
             s.update(phase=1,since=monotonic(),reply=line_b)
             for pet,direction in ((a,1 if a.x()<b.x() else -1),(b,1 if b.x()<a.x() else -1)):
@@ -228,7 +234,7 @@ class Controller:
             pair_clip = {'nap':'nap_pair','hold':'hold_pair'}.get(action)
             if pair_clip is None:
                 pair_clip = {'hug':'hug_pair','kiss':'kiss_pair'}.get(animation)
-            if action in ('gift','pat'):
+            if action in ('gift','pat','sneak_kiss'):
                 actor = self.game.characters[first]['asset_dir']
                 pair_clip = f'{action}_{actor}_pair'
             if pair_clip:

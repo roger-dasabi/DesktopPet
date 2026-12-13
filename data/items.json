@@ -19,5 +19,13 @@
     "name": "系愿铃",
     "price": 28,
     "type": "special"
+  },
+  "minion": {
+    "name": "小兵",
+    "price": 16,
+    "type": "food",
+    "giftable": true,
+    "reward_coins": 16,
+    "animation": "eat_minion"
   }
 }

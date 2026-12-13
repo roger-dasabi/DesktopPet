@@ -5,9 +5,11 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,QComboBox,
                                QTabWidget,QScrollArea,QSpinBox,QCheckBox,QProgressBar,QFrame)
 
+from ui.productivity import Memo, Pomodoro
+
 
 class Management(QWidget):
-    labels = ('人物图鉴','人物属性','人物关系','互动菜单','商店','背包','任务','成就','剧情回顾','换装','系统设置')
+    labels = ('人物图鉴','人物属性','人物关系','互动菜单','商店','背包','任务','成就','剧情回顾','换装','系统设置','番茄钟','备忘录')
 
     def __init__(self, controller):
         super().__init__()
@@ -60,7 +62,16 @@ class Management(QWidget):
         box.addLayout(selectors)
         self.tabs = QTabWidget()
         self.pages = {}
+        self.gift_item = 'gift'
+        self.utilities = {
+            '番茄钟': Pomodoro(self.game.state.setdefault('pomodoro',{}), controller.save,
+                            controller.notify_utility),
+            '备忘录': Memo(self.game.state,controller.save),
+        }
         for label in self.labels:
+            if label in self.utilities:
+                self.tabs.addTab(self.utilities[label],label)
+                continue
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
             self.tabs.addTab(scroll,label)
@@ -159,6 +170,8 @@ class Management(QWidget):
         state = self.game.state
         self.coins.setText(f"金币  {state['coins']}")
         label = self.labels[self.tabs.currentIndex()]
+        if label in self.utilities:
+            return
         scroll = self.pages[label]
         offset = scroll.verticalScrollBar().value()
         surface = QWidget()
@@ -204,7 +217,7 @@ class Management(QWidget):
         for title,value in zip(self.game.characters[first].get('stats',[]),p['special']):
             self.row(f"{title}  {value} / 100",progress=(value,100))
         names = dict(idle='待机',blink='眨眼',walk='行走',run='奔跑',drag='被抓起',fall='下落',sit='坐下',
-                     sleep='睡觉',climb='攀爬',eat='进食',happy='开心',angry='生气',blush='害羞',
+                     sleep='睡觉',climb='攀爬',eat='进食',eat_minion='吃小兵',pet_face='被摸脸',happy='开心',angry='生气',blush='害羞',
                      talk='对话',attack='练习',hug='拥抱',kiss='亲吻',puppet='操纵傀儡')
         skin = '日常' if p['skin']=='default' else self.game.items[p['skin']]['name']
         self.row(f"当前动作  {names.get(p['action'],'待机')}     当前装扮  {skin}")
@@ -226,13 +239,30 @@ class Management(QWidget):
         for key,info in self.game.interactions.items():
             allowed = self.game.allow(first,second,key)
             item = info['item']
+            if key=='gift':
+                picker = QComboBox()
+                picker.setAccessibleName('送礼道具')
+                for item_key, product in self.game.items.items():
+                    if item_key=='gift' or product.get('giftable'):
+                        owned = self.game.state['bag'].get(item_key,0)
+                        picker.addItem(f"{product['name']}（持有 {owned}）",item_key)
+                picker.setCurrentIndex(picker.findData(self.gift_item))
+                picker.currentIndexChanged.connect(
+                    lambda _index, combo=picker: self.select_gift_item(combo.currentData()))
+                self.layout.addWidget(picker)
+                item = self.gift_item
+                allowed = allowed and self.game.state['bag'].get(item,0)>0
             label = info['label']
             if not allowed:
                 label += ' · 等待条件或冷却'
             if item:
                 label += ' · 需要'+self.game.items[item]['name']
-            self.row(label,lambda k=key:self.act(lambda:self.controller.start(first,second,k),
+            self.row(label,lambda k=key:self.act(lambda:self.controller.start(first,second,k,gift_item=self.gift_item if k=='gift' else None),
                       '人物正在会合。','人物当前忙碌，或背包缺少道具。'),'开始',allowed)
+
+    def select_gift_item(self, key):
+        self.gift_item = key
+        self.refresh()
 
     def page_4(self,*_):
         for key,info in self.game.items.items():
@@ -245,7 +275,7 @@ class Management(QWidget):
 
     def page_5(self,first,_):
         bag = self.game.state['bag']
-        self.row('信笺可在互动菜单中送给另一位人物，系愿铃可以提升心情。')
+        self.row('小兵食用后获得 16 金币，也可在互动菜单中与星纹信笺一样赠送。')
         for key,info in self.game.items.items():
             if info['type']=='skin':
                 continue
@@ -254,13 +284,20 @@ class Management(QWidget):
                      progress=(bag.get(key,0),max(5,((bag.get(key,0)+4)//5)*5),'blue'))
 
     def use(self,first,key):
+        info = self.game.items[key]
         def apply():
+            pet = self.controller.pets[first]
+            if info.get('animation') and (self.controller.busy(first) or pet.drag is not None or pet.action=='fall'):
+                return False
             if not self.game.use(first,key):
                 return False
-            if not self.controller.busy(first) and self.controller.pets[first].drag is None:
-                self.controller.pets[first].set_action('eat' if key=='food' else 'happy')
+            if not self.controller.busy(first) and pet.drag is None:
+                default = 'eat' if info['type']=='food' else 'happy'
+                pet.set_action(info.get('animation',default))
             return True
-        self.act(apply,'道具已使用。','背包里的数量不足。')
+        reward = info.get('reward_coins')
+        self.act(apply,f'食用成功，获得 {reward} 金币。' if reward else '道具已使用。',
+                 '道具不足或角色正在忙碌。')
 
     def page_6(self,*_):
         signed = self.game.state['last_claim']==date.today().isoformat()

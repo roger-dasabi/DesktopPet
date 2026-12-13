@@ -180,5 +180,40 @@
     "loops": 0,
     "next": "idle",
     "facing": 1
+  },
+  "eat_minion": {
+    "fps": 6,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "pet_face": {
+    "fps": 16,
+    "frames": 4,
+    "loops": 1,
+    "next": "idle",
+    "facing": 1
+  },
+  "idle_egg": {
+    "fps": 1,
+    "frames": 1,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "sneak_kiss_machao_pair": {
+    "fps": 3,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
+  },
+  "sneak_kiss_yuange_pair": {
+    "fps": 3,
+    "frames": 4,
+    "loops": 0,
+    "next": "idle",
+    "facing": 1
   }
 }

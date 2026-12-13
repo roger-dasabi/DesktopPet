@@ -10,7 +10,8 @@
     "cost": 0,
     "color": "#8669c8",
     "gender": "男",
-    "asset_dir": "machao"
+    "asset_dir": "machao",
+    "idle_egg_chance": 0.1
   },
   "baixian": {
     "name": "元歌",

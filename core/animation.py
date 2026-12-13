@@ -15,7 +15,7 @@ class Animation:
     def frame(self, action, elapsed, size, facing, skin):
         spec = self.config[action]
         imported_action = self.imported.get('aliases', {}).get(action, action)
-        imported_clip = (self.imported.get(imported_action) or self.imported.get('idle')) if skin == 'default' else None
+        imported_clip = (self.imported.get(imported_action) or self.imported.get('idle')) if skin == 'default' or action in ('eat_minion','pet_face') else None
         if imported_clip:
             if imported_action not in self.imported:
                 imported_action = 'idle'
@@ -23,7 +23,7 @@ class Animation:
             frames = imported_clip['frames']
             fps = imported_clip['fps'] * (1.5 if action == 'run' else 1)
             index = int(elapsed * fps)
-            once = imported_action in ('attack','puppet','hug','kiss') or (
+            once = imported_action in ('attack','puppet','hug','kiss','eat_minion','pet_face') or (
                 imported_action.endswith('_pair') and imported_action != 'nap_pair')
             index = min(index, frames-1) if once else index % frames
             if imported_action == 'nap_pair' and elapsed * fps >= frames:

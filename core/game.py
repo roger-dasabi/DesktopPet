@@ -60,7 +60,7 @@ class Game:
             return False
         if info['initiator'] and first != info['initiator']:
             return False
-        if action in ('kiss','hold','nap') and not self.romantic(first, second):
+        if action in ('kiss','hold','nap','sneak_kiss') and not self.romantic(first, second):
             return False
         if self.stage(first, second)[0] < info['min']:
             return False
@@ -70,11 +70,19 @@ class Game:
     def token(self, first, second, action):
         return '/'.join([*sorted((first,second)), action])
 
-    def interact(self, first, second, action, automatic=False):
+    def interaction_item(self, action, gift_item=None):
+        item = self.interactions[action]['item']
+        if gift_item is None:
+            return item
+        if action == 'gift' and (gift_item == item or self.items.get(gift_item, {}).get('giftable')):
+            return gift_item
+        raise ValueError('不支持的赠送道具')
+
+    def interact(self, first, second, action, automatic=False, gift_item=None):
         if not self.allow(first, second, action):
             return False
         info = self.interactions[action]
-        item = info['item']
+        item = self.interaction_item(action,gift_item)
         if item and not automatic:
             if not self.spend_item(item):
                 return False
@@ -145,9 +153,11 @@ class Game:
         pet = self.pets[key]
         if not pet['unlocked'] or item=='gift' or not self.spend_item(item):
             return False
-        if item=='food':
+        info = self.items[item]
+        if info['type']=='food':
             pet['hunger'] = clamp(pet['hunger']-30)
             pet['energy'] = clamp(pet['energy']+8)
+            self.state['coins'] += info.get('reward_coins',0)
         else:
             pet['mood'] = clamp(pet['mood']+20)
         return True
